@@ -1,4 +1,4 @@
-%三角剖分图解函数
+% Plot the triangular mesh.
 function paint(N)
 syms x
 x=-1:2:1;

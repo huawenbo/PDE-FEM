@@ -1,4 +1,4 @@
-%共轭梯度法
+% Conjugate gradient solver.
 function [x,k]=cg(A,b,x0,delta)
 h=size(A,1);
 x=zeros(h,1);
@@ -9,7 +9,7 @@ c=[];
 x(:,1)=x0;
 r(:,1)=b-A*x0;
 k=1;
-while sum(r(:,k)==zeros(h,1))~=h && r(:,k)'*r(:,k)>delta %终止条件。
+while sum(r(:,k)==zeros(h,1))~=h && r(:,k)'*r(:,k)>delta % Stop at a zero residual or when the squared residual norm reaches the tolerance.
     k=k+1;
     if k==2
         p(:,1)=r(:,1);

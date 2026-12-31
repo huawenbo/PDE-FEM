@@ -1,9 +1,9 @@
-%三角形元对应节点函数
+% Build the triangular element-to-node connectivity.
 function connect_mat = connect_mat1( numnodx,numnody,nel)
-%输入横纵坐标的节点数目，和单元自由度
-%输出连接矩阵，每个单元涉及的节点的编号
-xn = 1:(numnodx*numnody);%拉成一条编号
-A = reshape(xn,numnodx,numnody);%同形状编号
+% Inputs: numbers of nodes in x and y, and degrees of freedom per element.
+% Output: global node indices for each triangular element.
+xn = 1:(numnodx*numnody);% Number all grid nodes consecutively.
+A = reshape(xn,numnodx,numnody);% Arrange node indices on the rectangular grid.
 for j=1:numnody-1
     for i=1:numnodx-1
         a = A(i:i+1,j:j+1);

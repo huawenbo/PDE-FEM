@@ -1,7 +1,7 @@
-%6点gauss数值积分节点函数
+% Map the six triangle quadrature nodes into physical coordinates.
 function [x,y]=gauss(e,coord,connect)
-nodes = connect(e,:);%自由度编号
-xe = coord(nodes,:); %单元自由节点坐标
+nodes = connect(e,:);% Global degrees of freedom for this element.
+xe = coord(nodes,:); % Coordinates of the element nodes.
 L1=0.659027622374092;
 L2=0.231933368553031;
 L3=0.109039009072877;

@@ -1,8 +1,8 @@
-%6点gauss数值积分计算误差函数
+% Integrate the squared solution and gradient errors with the six-point triangle rule.
 function [e0,e_1] = error_num(e,hx,hy,coord,connect,s)
 S = hx*hy/2;
-nodes = connect(e,:);%自由度编号
-xe = coord(nodes,:); % 单元自由节点坐标
+nodes = connect(e,:);% Global degrees of freedom for this element.
+xe = coord(nodes,:); % Coordinates of the element nodes.
 c1 = xe(2,1)*xe(3,2)-xe(3,1)*xe(2,2);
 c2 = xe(3,1)*xe(1,2)-xe(1,1)*xe(3,2);
 c3 = xe(1,1)*xe(2,2)-xe(2,1)*xe(1,2);

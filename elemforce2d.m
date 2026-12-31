@@ -1,9 +1,9 @@
-%载荷向量数值计算函数，采用6点gauss数值积分
+% Integrate the element load vector using the six-point triangle rule.
 function [fe] = elemforce2d(e,nel,hx,hy,coord,connect)
 S = hx*hy/2;
-fe = zeros(nel,1); %初始化载荷向量
-nodes = connect(e,:);%自由度编号
-xe = coord(nodes,:); % 单元自由节点坐标
+fe = zeros(nel,1); % Initialize the element load vector.
+nodes = connect(e,:);% Global degrees of freedom for this element.
+xe = coord(nodes,:); % Coordinates of the element nodes.
 c1 = xe(2,1)*xe(3,2)-xe(3,1)*xe(2,2);
 c2 = xe(3,1)*xe(1,2)-xe(1,1)*xe(3,2);
 c3 = xe(1,1)*xe(2,2)-xe(2,1)*xe(1,2);

@@ -1,9 +1,9 @@
-%单位刚度矩阵数值计算函数
+% Compute the element stiffness matrix, including the reaction term.
 function [ke] = elemstiff2d(e,nel,hx,hy,coord,connect)
 S = hx*hy/2;
-ke = zeros(nel,nel); %单刚初始化
-nodes = connect(e,:);%相关形函数编号
-xe = coord(nodes,:); %相关节点的坐标
+ke = zeros(nel,nel); % Initialize the element matrix.
+nodes = connect(e,:);% Global indices of the element shape functions.
+xe = coord(nodes,:); % Coordinates of the corresponding nodes.
 x1 = xe(2,2) - xe(3,2);x2 = xe(3,2) - xe(1,2);x3 = xe(1,2) - xe(2,2);
 y1 = xe(3,1) - xe(2,1);y2 = xe(1,1) - xe(3,1);y3 = xe(2,1) - xe(1,1);
 auv11 = (x1*x1 + y1*y1)/(4*S)+2*S*factorial(2)/factorial(4);
