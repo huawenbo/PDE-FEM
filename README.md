@@ -61,7 +61,22 @@ On this smooth test problem, halving the mesh width roughly quarters the solutio
 
 ## Original MATLAB figures
 
-[Exact solution](./plots/real_solutions.jpg) · [Triangulation ($N=8$)](./plots/8Triangulation_diagram.jpg) · [Finite element solution ($N=8$)](./plots/8FEM1.jpg)
+The figures below are the original MATLAB outputs, with a default mesh width of $h=0.25$ ($N=8$).
+
+### Triangular mesh
+
+<p align="center">
+  <a href="./plots/8Triangulation_diagram.jpg"><img src="./plots/8Triangulation_diagram.jpg" width="62%" alt="Eight-by-eight square grid divided into 128 triangular finite elements"></a>
+</p>
+
+<p align="center"><em>Figure 1. Structured triangulation with 81 nodes and 128 triangular elements.</em></p>
+
+### Exact and finite element solutions
+
+| Exact solution | Finite element solution |
+| :---: | :---: |
+| [![Exact exponential solution surface](./plots/real_solutions.jpg)](./plots/real_solutions.jpg) | [![Numerical solution surface on the default grid](./plots/8FEM1.jpg)](./plots/8FEM1.jpg) |
+| **Figure 2.** Analytic reference field, $u=e^{x+y}$. | **Figure 3.** The computed nodal field on the $N=8$ mesh, visualized with MATLAB's mesh plot. |
 
 ## Project page and license
 
